@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lead Signal Scout"
+  short_description: "Find and verify potential customers from public signals"
+  default_prompt: "Use $lead-signal-scout to find evidence-backed potential customers for this product, verify every source, and build the report."

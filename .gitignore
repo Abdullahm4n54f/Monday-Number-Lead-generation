@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+emails/sender.local.json
+emails_final/
