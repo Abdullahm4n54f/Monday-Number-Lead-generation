@@ -1,4 +1,10 @@
+# Private business files: kept locally only, never pushed
+leads/
+emails/
+emails_final/
+tools/
+*.csv
+*.pdf
+*.zip
 __pycache__/
 *.pyc
-emails/sender.local.json
-emails_final/
