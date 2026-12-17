@@ -1,0 +1,215 @@
+{
+  "skills": {
+    "batch-content-plan": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "f50476802734eab2899c8f9546d619466a95057b241519ed97bbcf3d0cfec16e",
+      "skillPath": "skills/batch-content-plan/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "behind-the-scenes-and-founder": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "6498a15f9e5ce24ed038fca66d5db851ce1fc2d5f46037339fc24f91f76ee098",
+      "skillPath": "skills/behind-the-scenes-and-founder/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "brand-profile": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "8cabc043e417efb03e80445536cbc3a6c21f12a3c3c6ae662bcaa187c74b7283",
+      "skillPath": "skills/brand-profile/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "caption-writer": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "65f7a77b3262c15312a9bca070f46e480fb8bb94225a2957e7acaeabec198304",
+      "skillPath": "skills/caption-writer/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "carousel-writer": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "0f0f5fef3e5729562d47b6470efac8fd353f68be4268489589c1ed448854590b",
+      "skillPath": "skills/carousel-writer/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "content-calendar": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "992cb2fd3e87fe8a6ea4fb2cd714d14c60b6294c9f3685ad8611a416a625b414",
+      "skillPath": "skills/content-calendar/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "content-pillars": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "d71163e301dbd7e17f1b6ea64a0e0d7bb288c4ced488b36ea74c674c01047d95",
+      "skillPath": "skills/content-pillars/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "cross-platform-repurposing": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "5cffeee0c11eb2e42010d3981a1a9e11c9ca5e6d52fdfcc16370fb87b9cf9ac3",
+      "skillPath": "skills/cross-platform-repurposing/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "engagement-routine": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "a71fadb21570e2159db601f9ec58bafb8459ff492193f71349a2cf77ac763da3",
+      "skillPath": "skills/engagement-routine/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "ffmpeg": {
+      "commit": "1cdd0dd573ce20dc894e46cae903f1ee2a9a7c5a",
+      "computedHash": "8eb6151a44cc631404ab9c718bbc8552f6422b3ea44292cf47fc5d04c770014f",
+      "skillPath": ".claude/skills/ffmpeg/SKILL.md",
+      "source": "digitalsamba/agent-video-toolkit",
+      "sourceType": "github"
+    },
+    "gsap-core": {
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "computedHash": "dfc8ba849fa8b81c8cc60964ee2a5fa8db4b2a2611801cf549a5b267b8284fa5",
+      "skillPath": "skills/gsap-core/SKILL.md",
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
+    },
+    "gsap-timeline": {
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "computedHash": "622140f48b7aa6bcf2f4d4c050b8fa20effa533688a1650854f5ffc1be169a0b",
+      "skillPath": "skills/gsap-timeline/SKILL.md",
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
+    },
+    "hashtag-strategy": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "53b49fe2fcb5841eb7587f812a53ed0c296b060fd43434bf513365bc324bd0b4",
+      "skillPath": "skills/hashtag-strategy/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "hook-writer": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "8bed89a2afd944a962b28c6bd2c3480c69c56936d90d5f2ed5e7c5427a1da058",
+      "skillPath": "skills/hook-writer/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "hyperframes": {
+      "commit": "27d1534c38097060f09236afddf4a3f678ab6220",
+      "computedHash": "b7b99186e6e274b3f9ba4c83c141cf48377450262ba3d562956c10c1acae45ae",
+      "skillPath": "skills/hyperframes/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "instagram-growth": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "5a38bd26d67f0846544fb56d83ce3569ba1f25dbf15e9bee15c83ca3efcb4b4f",
+      "skillPath": "skills/instagram-growth/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "instagram-reels-publishing": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "4461dcad5c9bb5a7c86d16a4df1ae173ca860f1570591963c4b3e94985170f71",
+      "skillPath": "skills/instagram-reels-publishing/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "instagram-seo": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "4e8c20376cbf42dc435eed54238c41d29c715a8203ed485869c5fe71e56d54cb",
+      "skillPath": "skills/instagram-seo/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "platform-specs-and-validation": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "f2c2028d2afa45b14987774eeb201c17a5575bd38d3b8af60ab8258a60893781",
+      "skillPath": "skills/platform-specs-and-validation/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "profile-optimization": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "9d126db0e729d45d6746e702f99a57a81fd44deff938d0a34f3d06203fb1ec24",
+      "skillPath": "skills/profile-optimization/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "reels-script": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "86b79cd2c5bfc5787b685750ab5724fc523c4393680b2594ac9d4fdbf96358b7",
+      "skillPath": "skills/reels-script/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "remotion-best-practices": {
+      "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
+      "computedHash": "c19ef36c4ed94874ad98d846e01c9a16a996601e73f37ac473fd0e2e0f293b01",
+      "skillPath": "skills/remotion-best-practices/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-captions": {
+      "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
+      "computedHash": "d7d5b98b7f31c10030fe8e4056bfd149632e61b126cf7f34f714a5d2add6ad51",
+      "skillPath": "skills/remotion-captions/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-create": {
+      "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
+      "computedHash": "869d291c629c9a1690f87cbafee7b22ab67f58ed845a82fcaabf1553ff906139",
+      "skillPath": "skills/remotion-create/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-render": {
+      "commit": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
+      "computedHash": "e78d162d6912c9bf8087ad642c52ee66d0b0d4efea326cf936a7774bf88e3f17",
+      "skillPath": "skills/remotion-render/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "short-form-video-script": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "e9c86bee46801139b7271ccb382687db14a5e41de446f63dfe151fc8b9e4ddfd",
+      "skillPath": "skills/short-form-video-script/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "social-selling-and-dm": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "f1f1ba65c61d965ec550b17db08914bc8e7a430c0b6a0a8c414137daecf5dc0c",
+      "skillPath": "skills/social-selling-and-dm/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "trend-jacking": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "138609f74132ace63b55983d91da9948d1c50f5a70fe0b2a7ca4688a05088f64",
+      "skillPath": "skills/trend-jacking/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "video-editing-skill": {
+      "commit": "f94d0517d717de281ee23569094aac616d32f4ef",
+      "computedHash": "ea229e824e29dcc30d43e4cfa2f243901f34b060d39f6ac3d78205528d7157b6",
+      "skillPath": "skills/video-editing-skill/SKILL.md",
+      "source": "social-media-skills/video-editing-skill",
+      "sourceType": "github"
+    },
+    "voice-builder": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "c3ebb440de47b3583cc5c58ea8835666b5beb92b35e303302618a8f9ca4656af",
+      "skillPath": "skills/voice-builder/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
