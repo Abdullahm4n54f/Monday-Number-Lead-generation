@@ -45,8 +45,16 @@ you need) instead of asking Abdullah to re-explain anything.
 - Never commit raw footage, renders, leads or anything business-sensitive. Raw and
   output video go in `reels/raw/` and `reels/out/` (git-ignored). Reusable Remotion
   component code in `reels/remotion/` may be committed.
-- Never post the same file to both accounts. Main account = face, Ledger Split.
-  New account = faceless Shopify-UI explainers (light grey, Clario-like).
+- Accounts: MAIN (brand) account = carousels, deep dives (45-90 s) and faceless
+  "Rule + proof" Reels on our own report screens. NEW account (Abdullah's own name) =
+  his face Reels, Robert McKeaveney-style (same chair, one rule per Reel, small
+  top-third graphics, signature sign-off). Shared Reels go out as ONE Collab post from
+  both accounts, never two identical uploads.
+- VALUE TEST (every script, before filming): (1) one rule/formula/check the viewer can
+  apply to their own store today; (2) where to find that number; (3) worked example
+  with labelled sample numbers; (4) product only in the background (Monday email on
+  screen, bio, sign-off). Max 1 Reel in 5 pitches the audit. If (1) is missing, say so
+  and rewrite before editing.
 
 ## Workflow (follow in order)
 
@@ -64,7 +72,10 @@ you need) instead of asking Abdullah to re-explain anything.
      orange keyword pill, glow flash on payoff.
    - **B. Insert Cards**: full-face talking with full-screen orange/teal Swiss cards
      (dictionary card, big counter) cut in on key lines (khuzaima style).
-   - **C. one of**: Report Desk full canvas (our report screens, Clario-like motion),
+   - **C. Robert-style**: full-frame seated talking head, one-word white captions at
+     chest height, small demonstrative graphics only in the top third (graph with red
+     arrow, view/number chips, tier board), profile-card sign-off. Or one of:
+     Report Desk full canvas (our report screens, Clario-like motion),
      Editorial serif + tier board,
      stick-figure line art (seo.bros), or Vox collage, whichever fits the script.
    Send all samples with SendUserFile in one message, each with a one-line label,
