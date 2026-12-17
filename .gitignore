@@ -8,3 +8,11 @@ tools/
 *.zip
 __pycache__/
 *.pyc
+
+# Reel footage and renders: local only
+reels/raw/
+reels/out/
+reels/remotion/node_modules/
+reels/remotion/out/
+*.mp4
+*.mov
