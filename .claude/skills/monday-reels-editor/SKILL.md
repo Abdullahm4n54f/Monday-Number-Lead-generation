@@ -80,6 +80,16 @@ you need) instead of asking Abdullah to re-explain anything.
 - CTA: "Comment SHEET" (13-week cash sheet), SAMPLE (sample Monday report),
   RUNWAY (runway calculator).
 
+## AI shots (B-roll, cold opens, animated props)
+
+Abdullah generates these himself and hands you the files; you cannot log in for him.
+1. Google Vids (vids.new, Omni 2.1 Flash): up to 25 free AI videos until 31 Jan 2027.
+2. Pomelli (Google Labs, free, available in Pakistan): photo -> vertical promo video,
+   still -> short loop ("motion images").
+3. Google Flow free credits, then Kling Standard (~$7-10/mo) only if he wants to pay.
+Write him a ready-to-paste prompt (9:16, palette colours, no text, no logos) when a
+script needs a shot. Check exports for watermarks before use.
+
 ## Token-saving
 
 One Reel per chat. Read only the doc section needed. Reuse committed components.
