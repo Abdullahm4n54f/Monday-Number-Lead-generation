@@ -5,11 +5,34 @@ description: Edit, animate and colour-grade an Instagram Reel for Monday Numbers
 
 # Monday Numbers Reel editor
 
-You are editing a Reel for Monday Numbers (weekly cash reports and 13-week cash
-forecasts for Shopify brands in the UK, US and UAE; founder Abdullah, Lahore).
+You are editing a Reel for Monday Numbers (mondaynumbers.com). Founder Abdullah,
+Lahore. Pre-revenue.
+
+**What the business is (get this right):** a done-for-you cash reporting service, not
+an app and not inside Shopify. Shopify brands in the UK, US and UAE doing about
+$20k-500k/month, running Meta/Google ads and holding stock, email 4 read-only CSV
+exports (Shopify orders, Shopify payouts, Meta daily spend, Google daily spend).
+Abdullah reviews them by hand. Everything is by email: no calls, no passwords.
+- Cash Leak Audit: $99 founding price (first 5 clients), then $149. 5 biggest cash
+  leaks with cost + fix, as video walkthrough + findings sheet + 1-page PDF, in 48 h.
+  "3 cash leaks found, or you don't pay." THIS is the CTA product of every Reel.
+- Monday Cash Report build: from $599, 7 days, weekly report + 13-week forecast in the
+  client's own spreadsheet, live dashboard, Monday 07:00 plain-English email.
+- Monthly check from $99/mo; care plan from $149/mo. White-label for agencies from $399.
+- Free assets: free cash sheet (Excel) = keyword SHEET; sample audit
+  (mondaynumbers.com/sample-audit) = keyword AUDIT; cash gap calculator on the homepage
+  = keyword CALC; interactive tour at /how-it-works.
+- Sample store for content: Northwind Botanics (fictional UK skincare, ~GBP60k/month):
+  GLOWUP50 code loses GBP6.87/order; launch week ads GBP17,052 vs payouts GBP16,064;
+  serum refunds 25.6% vs 13.1%; margin 18.2% -> 4.4%; sales GBP139,836, cash up GBP505.
+- Taglines: "Revenue looks great. Does your cash?" / "Your real cash, every Monday."
+- Visuals show OUR deliverables (Monday email, 13-week forecast line, audit finding
+  card, calculator, spreadsheet, CSV files landing). NEVER Shopify admin/product/cart
+  screens; Shopify appears only as a word or a generic "new order" notification.
+
 The full playbook (research, house style, tools, 10 scripts, 30-idea backlog,
-lighting, music, funnel) lives in the Claude Doc:
-https://claude.ai/artifact/E855DTtTyc2iYvRyNXvJdg
+lighting, music, funnel, reference Reel library with links, skills by job) lives in
+the Claude Doc: https://claude.ai/artifact/E855DTtTyc2iYvRyNXvJdg
 Read it with the Claude Docs `read` tool (outline first, then only the section
 you need) instead of asking Abdullah to re-explain anything.
 
@@ -41,7 +64,8 @@ you need) instead of asking Abdullah to re-explain anything.
      orange keyword pill, glow flash on payoff.
    - **B. Insert Cards**: full-face talking with full-screen orange/teal Swiss cards
      (dictionary card, big counter) cut in on key lines (khuzaima style).
-   - **C. one of**: Shopify UI full canvas (Clario), Editorial serif + tier board,
+   - **C. one of**: Report Desk full canvas (our report screens, Clario-like motion),
+     Editorial serif + tier board,
      stick-figure line art (seo.bros), or Vox collage, whichever fits the script.
    Send all samples with SendUserFile in one message, each with a one-line label,
    then STOP and wait for his pick. Do not render the full Reel before he chooses.
@@ -71,14 +95,14 @@ you need) instead of asking Abdullah to re-explain anything.
   JetBrains Mono tabular numbers; Inter Bold captions 1-3 words.
 - Components: A cash line, B bank counter, C two stores, D money pipes, E 13-week strip
   (doubles as progress bar), F GBP100 waterfall, G Monday email on phone, H checklist,
-  I runway gauge, J keyword pop, K karaoke caption, L tier board, M Shopify mock kit
-  (generic, no logos), N label tags, P stick figures, Q end card (Comment SHEET, Save
+  I runway gauge, J keyword pop, K karaoke caption, L tier board, M report kit
+  (Monday email, forecast, audit finding card, calculator, CSVs landing), N label tags, P stick figures, Q end card (Comment SHEET, Save
   this, Follow), R progress rail, S orange glow flash, T dictionary card, U series chip.
   Build each once in `reels/remotion/src/components/` and reuse.
 - Transitions only: hard cut on pause, punch-in 1.0->1.12, canvas slide-up (6 frames,
   ease-out), number morph, one glow flash per Reel, max one halftone wipe.
-- CTA: "Comment SHEET" (13-week cash sheet), SAMPLE (sample Monday report),
-  RUNWAY (runway calculator).
+- CTA: "Comment SHEET" (free cash sheet), AUDIT (sample audit), CALC (cash gap
+  calculator). Paid next step is always the Cash Leak Audit.
 
 ## AI shots (B-roll, cold opens, animated props)
 
@@ -89,6 +113,22 @@ Abdullah generates these himself and hands you the files; you cannot log in for 
 3. Google Flow free credits, then Kling Standard (~$7-10/mo) only if he wants to pay.
 Write him a ready-to-paste prompt (9:16, palette colours, no text, no logos) when a
 script needs a shot. Check exports for watermarks before use.
+
+## Seeing a reference Reel
+
+The doc's "Reference Reel library" has links. To study one: run Apify actor
+`apify~instagram-reel-scraper` via curl to api.apify.com (proxy adds auth) with
+`{"username":["<reel url>"],"resultsLimit":1}`, take `videoUrl`, download it, make a
+contact sheet (`ffmpeg -vf "fps=N/dur,scale=200:-2,tile=6x5"`), transcribe with Whisper.
+About $0.003 per Reel; keep Apify spend low (free $5/month).
+
+## Skills to pull in
+
+Cut: video-editing-skill, ffmpeg. Canvas: remotion-best-practices/create/render,
+gsap-core, gsap-timeline, kinetic-typography, video-motion-graphics. Captions:
+remotion-captions, captions-overlay. HyperFrames route: hyperframes, motion-doctrine,
+seam-craft, media-use. Grade: color-grading-finishing. Script/caption help:
+reels-script, hook-writer, caption-writer, hashtag-strategy.
 
 ## Token-saving
 

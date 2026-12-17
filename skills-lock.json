@@ -28,11 +28,25 @@
       "source": "social-media-skills/skills",
       "sourceType": "github"
     },
+    "captions-overlay": {
+      "commit": "dadf751cd31ec48ef477a0d7a86768c4710f3200",
+      "computedHash": "0b838c171051b9945f39318df4be240a50eed4b9ef4175304ee47bf51a827fd3",
+      "skillPath": ".agents/skills/captions-overlay/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
     "carousel-writer": {
       "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
       "computedHash": "0f0f5fef3e5729562d47b6470efac8fd353f68be4268489589c1ed448854590b",
       "skillPath": "skills/carousel-writer/SKILL.md",
       "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "color-grading-finishing": {
+      "commit": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+      "computedHash": "0d98306283052a69fb53574b88416bdfa21703778f6ee8a32eae3d1b9c5ac733",
+      "skillPath": "skills/production/post-production/color-grading-finishing/SKILL.md",
+      "source": "calesthio/generative-media-skills",
       "sourceType": "github"
     },
     "content-calendar": {
@@ -126,6 +140,27 @@
       "source": "social-media-skills/skills",
       "sourceType": "github"
     },
+    "kinetic-typography": {
+      "commit": "d87bc83a5f143e6277738d6745b238aae408751d",
+      "computedHash": "700a13702481f1345e29c2c4a918f52826032774aa2036711d4c0ee0fa9a5f2e",
+      "skillPath": "skills/kinetic-typography/SKILL.md",
+      "source": "iart-ai/kinetic-typography-skills",
+      "sourceType": "github"
+    },
+    "media-use": {
+      "commit": "dadf751cd31ec48ef477a0d7a86768c4710f3200",
+      "computedHash": "a04f23ccee0ae06d2dc06c9895e2d2f181feee3ffda024869d56908d326a3ddb",
+      "skillPath": "skills/media-use/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "motion-doctrine": {
+      "commit": "dadf751cd31ec48ef477a0d7a86768c4710f3200",
+      "computedHash": "f78e04b95437299e57e1dde75ac810c428ea9ad066d08c3f6d6efe2fa7abf278",
+      "skillPath": ".agents/skills/motion-doctrine/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
     "platform-specs-and-validation": {
       "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
       "computedHash": "f2c2028d2afa45b14987774eeb201c17a5575bd38d3b8af60ab8258a60893781",
@@ -175,6 +210,13 @@
       "source": "remotion-dev/skills",
       "sourceType": "github"
     },
+    "seam-craft": {
+      "commit": "dadf751cd31ec48ef477a0d7a86768c4710f3200",
+      "computedHash": "95fa0b92aafd21dc7161dbf07ca8b651467b605d9c8d4af2d88c18330644fe5e",
+      "skillPath": ".agents/skills/seam-craft/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
     "short-form-video-script": {
       "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
       "computedHash": "e9c86bee46801139b7271ccb382687db14a5e41de446f63dfe151fc8b9e4ddfd",
@@ -201,6 +243,13 @@
       "computedHash": "ea229e824e29dcc30d43e4cfa2f243901f34b060d39f6ac3d78205528d7157b6",
       "skillPath": "skills/video-editing-skill/SKILL.md",
       "source": "social-media-skills/video-editing-skill",
+      "sourceType": "github"
+    },
+    "video-motion-graphics": {
+      "commit": "83597134ba8ff59838270f94d7ac7282ffa3b54d",
+      "computedHash": "62d84ec37fd9826decb541c14069e837e3ba1d1b38a3ffa1a72a58327da9a6a4",
+      "skillPath": "skills/01-by-domain/video-motion-graphics/SKILL.md",
+      "source": "dylantarre/animation-principles",
       "sourceType": "github"
     },
     "voice-builder": {
