@@ -20,8 +20,8 @@ export const at = (word: string, n = 1) => {
 // chunks of 1-2 words, break on punctuation
 export type Chunk = {s: number; e: number; words: W[]; br?: number};
 // hand-set caption phrases (word counts, in order) - break by meaning, never mid-phrase
-const PHRASES = [2, 3, 4, 3, 5, 3, 4, 5, 1, 6, 2, 4, 2, 5, 3, 4, 2, 4, 4, 2, 4, 6, 3];
-const BREAKS = [-1, -1, -1, -1, 3, -1, 2, 3, -1, 2, -1, 2, -1, 3, -1, 2, -1, -1, -1, -1, -1, -1, -1];
+const PHRASES = [2, 3, 4, 1, 7, 3, 4, 5, 1, 6, 2, 4, 2, 5, 3, 4, 2, 4, 4, 2, 4, 6, 3];
+const BREAKS = [-1, -1, -1, -1, 2, -1, -1, 3, -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1];
 export const CHUNKS: Chunk[] = (() => {
   const out: Chunk[] = []; let k = 0;
   const total = PHRASES.reduce((x, y) => x + y, 0);

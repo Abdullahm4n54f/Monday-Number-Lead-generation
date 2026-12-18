@@ -54,7 +54,8 @@ export const HookText: React.FC<{size?: number; align?: 'left' | 'center'; onLig
     const p = ramp(t, w.s - 0.08, 0.45);
     const second = i >= 5; const k = clean(w.t).toLowerCase();
     const color = k === 'leaves' ? S.amberLit : second ? (onLight ? S.ink3 : S.onNight2) : (onLight ? S.ink : S.linen);
-    return <span key={i} style={{display: 'inline-block', marginRight: size * 0.22, opacity: p, filter: `blur(${(1 - p) * 10}px)`, transform: `translateY(${(1 - p) * 24}px)`, color}}>{clean(w.t)}{i === 4 ? '.' : ''}</span>;
+    const serif = k === 'leaves' ? {fontFamily: '"Instrument Serif", serif', fontStyle: 'italic', fontSize: size * 1.12, WebkitTextStroke: `${size * 0.03}px ${color}`, letterSpacing: 0} : {};
+    return <span key={i} style={{display: 'inline-block', marginRight: size * 0.22, opacity: p, filter: `blur(${(1 - p) * 10}px)`, transform: `translateY(${(1 - p) * 24}px)`, color, ...serif}}>{clean(w.t)}{i === 4 ? '.' : ''}</span>;
   })}</div>;
   return <div style={{fontFamily: SF.display, fontWeight: 500, fontSize: size, lineHeight: 1.04, letterSpacing: -2.5, textAlign: align}}>
     {line(words.slice(0, 2), 0)}{line(words.slice(2, 5), 2)}{line(words.slice(5), 5)}
@@ -69,13 +70,13 @@ export const Cap: React.FC<{y: number; size?: number; style?: 'night' | 'light' 
   const p = ramp(t, c.s - 0.03, 0.22);
   const lines = c.br && c.br > 0 ? [c.words.slice(0, c.br), c.words.slice(c.br)] : [c.words];
   const longest = Math.max(...lines.map((l) => l.map((w) => clean(w.t)).join(' ').length));
-  const sz = size * Math.min(1, 24 / Math.max(1, longest));
+  const sz = size * Math.min(1, 25 / Math.max(1, longest));
   const light = style !== 'night';
   const word = (w: typeof c.words[0], i: number) => {
     const k = KEY.has(clean(w.t).toLowerCase()); const on = t >= w.s - 0.02;
     const txt = w.t.replace(/[,]/g, '').replace(/\.$/, '');
-    if (k) { const col = on ? (light ? '#B8640F' : S.amberLit) : (light ? '#C9A27A' : '#7FA3AB');
-      return <span key={i} style={{fontFamily: '"Instrument Serif", serif', fontStyle: 'italic', fontSize: sz * 1.12, lineHeight: 0.95, color: col, WebkitTextStroke: `${sz * 0.02}px ${col}`}}>{txt}</span>; }
+    if (k) { const col = on ? (light ? '#B5600C' : S.amberLit) : (light ? '#D2AE86' : '#9FB8BE');
+      return <span key={i} style={{fontFamily: '"Instrument Serif", serif', fontStyle: 'italic', fontSize: sz * 1.08, lineHeight: 0.95, color: col, WebkitTextStroke: `${sz * 0.034}px ${col}`, letterSpacing: 0.5}}>{txt}</span>; }
     return <span key={i} style={{fontFamily: SF.ui, fontWeight: 700, fontSize: sz, letterSpacing: -0.5, lineHeight: 1, color: on ? (light ? S.ink : S.linen) : (light ? '#8A8A8A' : '#7FA3AB')}}>{txt}</span>;
   };
   return <div style={{position: 'absolute', bottom: 1920 - y, width: 1080, display: 'flex', justifyContent: 'center', opacity: p, transform: `translateY(${(1 - p) * 14}px) scale(${0.96 + 0.04 * p})`}}>
