@@ -5,7 +5,8 @@ import {V1, V2, V3, V4, V5} from './V2';
 import {Final, FINAL_FRAMES} from './Final';
 const common = {durationInFrames: 390, fps: 30, width: 1080, height: 1920};
 export const Root: React.FC = () => (<>
-  <Composition id="Final" component={Final} durationInFrames={FINAL_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Final" component={Final} durationInFrames={FINAL_FRAMES} fps={30} width={1080} height={1920} defaultProps={{variant: 'audit'}} />
+  <Composition id="FinalSimple" component={Final} durationInFrames={FINAL_FRAMES} fps={30} width={1080} height={1920} defaultProps={{variant: 'simple'}} />
   <Composition id="V1-MondayEmail" component={V1} {...common} />
   <Composition id="V2-NightCards" component={V2} {...common} />
   <Composition id="V3-FloatingCards" component={V3} {...common} />

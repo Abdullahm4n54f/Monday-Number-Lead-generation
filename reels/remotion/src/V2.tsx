@@ -37,7 +37,7 @@ export const HookPicture: React.FC<{w?: number; dark?: boolean}> = ({w = 520}) =
   const bars = [22, 30, 26, 38, 44, 100, 92, 70];
   return <div style={{...box, padding: '26px 30px'}}>
     <div style={{display: 'flex', justifyContent: 'space-between', fontFamily: SF.ui, fontWeight: 600, fontSize: 24, color: S.ink3}}><span>Black Friday weekend</span><span style={{color: '#2E7D5B'}}>▲ 212%</span></div>
-    <div style={{fontFamily: SF.display, fontWeight: 600, fontSize: 92, color: S.ink, letterSpacing: -2, marginTop: 4, fontVariantNumeric: 'tabular-nums'}}>{gbp(v)}</div>
+    <div style={{fontFamily: SF.display, fontWeight: 600, fontSize: 80, color: S.ink, letterSpacing: -2, marginTop: 4, fontVariantNumeric: 'tabular-nums'}}>{gbp(v)}</div>
     <div style={{fontFamily: SF.ui, fontWeight: 500, fontSize: 22, color: S.ink3, marginTop: -4}}>Total sales · sample store</div>
     <div style={{display: 'flex', alignItems: 'flex-end', gap: 10, height: 90, marginTop: 18}}>
       {bars.map((b, i) => <div key={i} style={{flex: 1, height: `${b * ramp(t, 0.15 + i * 0.06, 0.5)}%`, borderRadius: 6, background: i >= 5 ? S.teal : S.mist}} />)}
@@ -62,20 +62,20 @@ export const HookText: React.FC<{size?: number; align?: 'left' | 'center'; onLig
 };
 
 // captions: editorial "Claude-creator" style - bold sans + amber serif-italic key word, on a pill
-export const Cap: React.FC<{y: number; size?: number; style?: 'night' | 'light' | 'clean'}> = ({y, size = 74, style = 'light'}) => {
+export const Cap: React.FC<{y: number; size?: number; style?: 'night' | 'light' | 'clean'}> = ({y, size = 64, style = 'light'}) => {
   const {t} = useT();
   if (t < T.returns - 0.05 && style !== 'clean') return null;
   const c = CHUNKS.find((k) => t >= k.s && t < k.e); if (!c) return null;
   const p = ramp(t, c.s - 0.03, 0.22);
   const lines = c.br && c.br > 0 ? [c.words.slice(0, c.br), c.words.slice(c.br)] : [c.words];
   const longest = Math.max(...lines.map((l) => l.map((w) => clean(w.t)).join(' ').length));
-  const sz = size * Math.min(1, 21 / Math.max(1, longest));
+  const sz = size * Math.min(1, 24 / Math.max(1, longest));
   const light = style !== 'night';
   const word = (w: typeof c.words[0], i: number) => {
     const k = KEY.has(clean(w.t).toLowerCase()); const on = t >= w.s - 0.02;
     const txt = w.t.replace(/[,]/g, '').replace(/\.$/, '');
     if (k) { const col = on ? (light ? '#B8640F' : S.amberLit) : (light ? '#C9A27A' : '#7FA3AB');
-      return <span key={i} style={{fontFamily: '"Instrument Serif", serif', fontStyle: 'italic', fontSize: sz * 1.3, lineHeight: 0.9, color: col, WebkitTextStroke: `${sz * 0.022}px ${col}`}}>{txt}</span>; }
+      return <span key={i} style={{fontFamily: '"Instrument Serif", serif', fontStyle: 'italic', fontSize: sz * 1.12, lineHeight: 0.95, color: col, WebkitTextStroke: `${sz * 0.02}px ${col}`}}>{txt}</span>; }
     return <span key={i} style={{fontFamily: SF.ui, fontWeight: 700, fontSize: sz, letterSpacing: -0.5, lineHeight: 1, color: on ? (light ? S.ink : S.linen) : (light ? '#8A8A8A' : '#7FA3AB')}}>{txt}</span>;
   };
   return <div style={{position: 'absolute', bottom: 1920 - y, width: 1080, display: 'flex', justifyContent: 'center', opacity: p, transform: `translateY(${(1 - p) * 14}px) scale(${0.96 + 0.04 * p})`}}>
