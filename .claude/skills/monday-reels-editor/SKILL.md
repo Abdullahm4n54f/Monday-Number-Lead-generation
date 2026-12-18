@@ -146,6 +146,19 @@ Captions are hand-set phrases (break by meaning; never split a payoff like "neve
 - Ending CTA is full screen (no face), held ~1 s after the voice ends. Don't cram 3 scenes into the last 6 s.
 - Always edit from Abdullah's ORIGINAL file (1080p HDR, Google Drive). Chat uploads arrive as 720p SDR.
 
+## Audio pipeline (current best)
+
+Render the Remotion video with a SILENT face video (SFX only), then mix in ffmpeg with
+/tmp-style script: voice chain = highpass 80, -3.5 dB @240 Hz (mud), +2.5 dB @3.4 kHz,
++2.5 dB shelf @9 kHz, deesser 0.3, compressor 3:1 -21 dB, loudnorm -14. SFX bus: split at
+150 Hz; sub band untouched (bass drops still land), upper band EQ -3 dB @3 kHz and
+sidechain-compressed by the voice (threshold 0.05, ratio 4, attack 8, release 220).
+Final loudnorm -14 LUFS / -1.5 dBTP, 0.3 s fade at the end.
+
+## Grades offered (face layer only, after HDR tone-map)
+NAT (natural), WARM (cinematic: warm skin, teal shadows, +contrast, vignette - most
+flattering), CLEAN (bright commercial). Always offer all three as separate files.
+
 ## Seeing a reference Reel
 
 The doc's "Reference Reel library" has links. To study one: run Apify actor
