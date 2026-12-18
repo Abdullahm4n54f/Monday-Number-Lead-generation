@@ -57,28 +57,31 @@ export const HookText: React.FC<{size?: number; align?: 'left' | 'center'; onLig
     return <span key={i} style={{display: 'inline-block', marginRight: size * 0.22, opacity: p, filter: `blur(${(1 - p) * 10}px)`, transform: `translateY(${(1 - p) * 24}px)`, color}}>{clean(w.t)}{i === 4 ? '.' : ''}</span>;
   })}</div>;
   return <div style={{fontFamily: SF.display, fontWeight: 500, fontSize: size, lineHeight: 1.04, letterSpacing: -2.5, textAlign: align}}>
-    {line(words.slice(0, 5), 0)}{line(words.slice(5), 5)}
+    {line(words.slice(0, 2), 0)}{line(words.slice(2, 5), 2)}{line(words.slice(5), 5)}
   </div>;
 };
 
 // captions: editorial "Claude-creator" style - bold sans + amber serif-italic key word, on a pill
-export const Cap: React.FC<{y: number; size?: number; style?: 'night' | 'light' | 'clean'}> = ({y, size = 76, style = 'night'}) => {
+export const Cap: React.FC<{y: number; size?: number; style?: 'night' | 'light' | 'clean'}> = ({y, size = 74, style = 'light'}) => {
   const {t} = useT();
-  if (t < T.returns - 0.05 && style !== 'clean') return null; // hook text carries the first 2.5s
+  if (t < T.returns - 0.05 && style !== 'clean') return null;
   const c = CHUNKS.find((k) => t >= k.s && t < k.e); if (!c) return null;
   const p = ramp(t, c.s - 0.03, 0.22);
-  const chars = c.words.map((w) => clean(w.t)).join(' ').length;
-  const sz = size * (chars > 22 ? Math.max(0.82, Math.min(1, 34 / chars)) : 1);
-  const light = style === 'light';
-  return <div style={{position: 'absolute', top: y, width: 1080, display: 'flex', justifyContent: 'center', opacity: p, transform: `translateY(${(1 - p) * 14}px) scale(${0.96 + 0.04 * p})`}}>
-    <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', maxWidth: 900, rowGap: sz * 0.12, alignItems: 'baseline', columnGap: sz * 0.26, padding: `${sz * 0.16}px ${sz * 0.42}px`, borderRadius: sz * 0.32,
-      background: light ? 'rgba(250,248,244,0.95)' : 'rgba(10,56,70,0.82)', boxShadow: light ? shadow : '0 10px 30px rgba(5,25,31,.35)'}}>
-      {c.words.map((w, i) => {
-        const k = KEY.has(clean(w.t).toLowerCase()); const on = t >= w.s - 0.02;
-        const txt = w.t.replace(/[,]/g, '').replace(/\.$/, '');
-        if (k) return <span key={i} style={{fontFamily: '"Instrument Serif", serif', fontStyle: 'italic', fontWeight: 400, fontSize: sz * 1.22, lineHeight: 1, color: on ? (light ? S.amber : S.amberLit) : (light ? '#B9A58E' : '#7FA3AB')}}>{txt}</span>;
-        return <span key={i} style={{fontFamily: SF.ui, fontWeight: 700, fontSize: sz, letterSpacing: -0.5, lineHeight: 1, color: on ? (light ? S.ink : S.linen) : (light ? '#8A8A8A' : '#7FA3AB')}}>{txt}</span>;
-      })}
+  const lines = c.br && c.br > 0 ? [c.words.slice(0, c.br), c.words.slice(c.br)] : [c.words];
+  const longest = Math.max(...lines.map((l) => l.map((w) => clean(w.t)).join(' ').length));
+  const sz = size * Math.min(1, 21 / Math.max(1, longest));
+  const light = style !== 'night';
+  const word = (w: typeof c.words[0], i: number) => {
+    const k = KEY.has(clean(w.t).toLowerCase()); const on = t >= w.s - 0.02;
+    const txt = w.t.replace(/[,]/g, '').replace(/\.$/, '');
+    if (k) { const col = on ? (light ? '#B8640F' : S.amberLit) : (light ? '#C9A27A' : '#7FA3AB');
+      return <span key={i} style={{fontFamily: '"Instrument Serif", serif', fontStyle: 'italic', fontSize: sz * 1.3, lineHeight: 0.9, color: col, WebkitTextStroke: `${sz * 0.022}px ${col}`}}>{txt}</span>; }
+    return <span key={i} style={{fontFamily: SF.ui, fontWeight: 700, fontSize: sz, letterSpacing: -0.5, lineHeight: 1, color: on ? (light ? S.ink : S.linen) : (light ? '#8A8A8A' : '#7FA3AB')}}>{txt}</span>;
+  };
+  return <div style={{position: 'absolute', bottom: 1920 - y, width: 1080, display: 'flex', justifyContent: 'center', opacity: p, transform: `translateY(${(1 - p) * 14}px) scale(${0.96 + 0.04 * p})`}}>
+    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: sz * 0.14, padding: `${sz * 0.18}px ${sz * 0.44}px`, borderRadius: sz * 0.32,
+      background: light ? 'rgba(250,248,244,0.96)' : 'rgba(10,56,70,0.82)', boxShadow: light ? shadow : '0 10px 30px rgba(5,25,31,.35)'}}>
+      {lines.map((l, li) => <div key={li} style={{display: 'flex', alignItems: 'baseline', gap: sz * 0.26}}>{l.map(word)}</div>)}
     </div>
   </div>;
 };

@@ -18,14 +18,15 @@ export const at = (word: string, n = 1) => {
   return 0;
 };
 // chunks of 1-2 words, break on punctuation
-export type Chunk = {s: number; e: number; words: W[]};
+export type Chunk = {s: number; e: number; words: W[]; br?: number};
 // hand-set caption phrases (word counts, in order) - break by meaning, never mid-phrase
-const PHRASES = [2, 3, 4, 1, 7, 3, 4, 5, 1, 6, 2, 4, 2, 5, 3, 4, 2, 4, 4, 2, 4, 6, 3];
+const PHRASES = [2, 3, 4, 3, 5, 3, 4, 5, 1, 6, 2, 4, 2, 5, 3, 4, 2, 4, 4, 2, 4, 6, 3];
+const BREAKS = [-1, -1, -1, -1, 3, -1, 2, 3, -1, 2, -1, 2, -1, 3, -1, 2, -1, -1, -1, -1, -1, -1, -1];
 export const CHUNKS: Chunk[] = (() => {
   const out: Chunk[] = []; let k = 0;
   const total = PHRASES.reduce((x, y) => x + y, 0);
   const sizes = total === WORDS.length ? PHRASES : WORDS.map(() => 1);
-  for (const n of sizes) { const ws = WORDS.slice(k, k + n); k += n; if (ws.length) out.push({s: ws[0].s, e: 0, words: ws}); }
+  sizes.forEach((n, j) => { const ws = WORDS.slice(k, k + n); k += n; if (ws.length) out.push({s: ws[0].s, e: 0, words: ws, br: sizes === PHRASES ? BREAKS[j] : -1}); });
   out.forEach((c, i) => (c.e = i < out.length - 1 ? out[i + 1].s : c.words[c.words.length - 1].e + 0.4));
   return out;
 })();
