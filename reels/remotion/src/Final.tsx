@@ -2,167 +2,172 @@ import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, interpolate, useVideoConfig} from 'remotion';
 import {S, SF, shadow, shadowNight, nightBg} from './site';
 import {useT, ramp, gbp, T, Face, HookPicture, HookText, Cap, Glow} from './V2';
-import {at, DUR} from './words';
+import {at} from './words';
 
-// ---- timing (seconds, cut timeline) ----
-const RESTOCK = at('restock');
-const PUT = 17.66; const COMMENT = 19.72;
-export const SC = {auditIn: T.returns - 0.12, calIn: PUT - 0.1, ctaIn: COMMENT - 0.08};
+// ---------- timing (seconds, cut timeline) ----------
+const PUT = 17.66;
+export const SC = {auditIn: T.returns - 0.12, calIn: PUT - 0.1, ctaIn: 20.22};
 const ROWS = [
-  {s: T.returns, n: '01', label: 'Returns', sub: 'arrive 2–4 weeks later', amt: 2500},
-  {s: T.card - 0.25, n: '02', label: 'Ad card', sub: 'next month’s statement', amt: 4700},
-  {s: T.sixth, n: '03', label: 'VAT', sub: '1/6 of every UK sale', amt: 3067},
-  {s: RESTOCK, n: '04', label: 'January restock', sub: 'paid in December', amt: 6000},
+  {s: T.returns, roll: T.returns + 0.12, n: '01', label: 'Returns', sub: 'arrive 2–4 weeks later', amt: 2500, chip: 'late Dec', chipT: at('two')},
+  {s: at('The', 1), roll: at('The', 1) + 0.12, n: '02', label: 'Ad spend (card)', sub: 'hits next month’s statement', amt: 4700, chip: 'Jan statement', chipT: at('hit')},
+  {s: T.vat, roll: T.sixth - 0.18, n: '03', label: 'VAT', sub: '1/6 of every UK sale', amt: 3067, chip: 'due 7 Feb', chipT: at('next', 2)},
+  {s: at('January') - 0.1, roll: at('restock') + 0.08, n: '04', label: 'January restock', sub: 'paid in December', amt: 6000, chip: 'paid Dec', chipT: at('December') - 0.1},
 ];
+const BREACH = ROWS[3].roll + 0.85;
 const BUFFER = 5000;
 const cashAt = (t: number) => {
   let v = interpolate(t, [0.1, 1.1], [0, 18400], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  for (const r of ROWS) v -= r.amt * ramp(t, r.s + 0.12, 0.9);
+  for (const r of ROWS) v -= r.amt * ramp(t, r.roll, 0.85);
   return v;
 };
+// face punch-ins: alternate on jump cuts, snap on the payoff
+const ZOOMS: [number, number][] = [[0, 1], [1.53, 1.08], [5.15, 1], [6.06, 1.08], [8.81, 1], [9.52, 1.12], [11.68, 1.04], [11.99, 1.15], [12.82, 1], [14.97, 1.08], [17.65, 1]];
+const zoomAt = (t: number) => { let z = 1; for (const [s, v] of ZOOMS) if (t >= s - 0.01) z = v; return z; };
 
-// ---- panels ----
-const PANEL_H = 1010;
-const Panel: React.FC<{children: React.ReactNode; bg: string; s: number; e: number; full?: boolean}> = ({children, bg, s, e, full}) => {
+// ---------- panels ----------
+const PANEL_H = 1020;
+const Panel: React.FC<{children: React.ReactNode; bg: string; s: number; e: number}> = ({children, bg, s, e}) => {
   const {t} = useT();
   if (t < s - 0.01 || t > e + 0.4) return null;
   const inP = s <= 0.01 ? 1 : ramp(t, s, 0.6);
-  return <div style={{position: 'absolute', top: 0, left: 0, width: 1080, height: full ? 1920 : PANEL_H, background: bg, clipPath: `inset(0 0 ${(1 - inP) * 100}% 0 round 0 0 ${inP < 1 ? 40 : 0}px ${inP < 1 ? 40 : 0}px)`, WebkitMaskImage: full ? 'none' : 'linear-gradient(#000 86%, transparent)'}}>{children}</div>;
+  return <div style={{position: 'absolute', top: 0, left: 0, width: 1080, height: PANEL_H, background: bg, clipPath: `inset(0 0 ${(1 - inP) * 100}% 0 round 0 0 ${inP < 1 ? 40 : 0}px ${inP < 1 ? 40 : 0}px)`, WebkitMaskImage: 'linear-gradient(#000 94%, transparent)'}}>{children}</div>;
 };
 
-// ---- scene 2: audit sheet ----
+// ---------- scene 2: audit sheet ----------
 const AuditSheet: React.FC = () => {
   const {t} = useT();
   const v = cashAt(t); const below = v < BUFFER - 1;
-  const p = ramp(t, SC.auditIn + 0.1, 0.7);
-  return <div style={{position: 'absolute', top: 96, left: 80, width: 920, background: '#fff', borderRadius: 22, boxShadow: shadow, padding: '26px 34px 18px', opacity: p, transform: `translateY(${(1 - p) * 70}px) rotate(${-1.5 + 1.5 * p}deg)`}}>
-    <div style={{display: 'flex', justifyContent: 'space-between', fontFamily: SF.ui, fontWeight: 600, fontSize: 22, color: S.ink3}}>
-      <span style={{color: S.teal}}><span style={{display: 'inline-block', width: 22, height: 22, borderRadius: 6, background: S.teal, marginRight: 10, verticalAlign: -4}} />Monday Numbers</span><span>Cash Leak Audit · sample store</span></div>
-    <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', margin: '16px 0 10px'}}>
-      <div><div style={{fontFamily: SF.ui, fontWeight: 600, fontSize: 24, color: S.ink3}}>Cash in the bank after Black Friday</div>
-        <div style={{fontFamily: SF.display, fontWeight: 600, fontSize: 104, letterSpacing: -3, lineHeight: 1, color: below ? S.danger : S.ink, fontVariantNumeric: 'tabular-nums'}}>{gbp(v)}</div></div>
-      <div style={{textAlign: 'right', fontFamily: SF.ui, fontWeight: 600, fontSize: 22, color: S.ink3}}>Example numbers<br />Buffer £5,000</div>
+  const p = ramp(t, SC.auditIn + 0.15, 0.7);
+  const slam = ramp(t, BREACH, 0.35);
+  return <div style={{position: 'absolute', top: 222, left: 40, width: 1000, background: '#fff', borderRadius: 26, boxShadow: shadow, padding: '24px 36px 18px', opacity: p,
+    transform: `translateY(${(1 - p) * 60}px) scale(${1 + 0.012 * ramp(t, SC.auditIn, 15)})`}}>
+    <div style={{display: 'flex', justifyContent: 'space-between', fontFamily: SF.ui, fontWeight: 600, fontSize: 24, color: S.ink3}}>
+      <span style={{color: S.teal}}><span style={{display: 'inline-block', width: 24, height: 24, borderRadius: 6, background: S.teal, marginRight: 10, verticalAlign: -4}} />Monday Numbers</span><span>Cash Leak Audit · sample store</span></div>
+    <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: '12px 0 8px'}}>
+      <div><div style={{fontFamily: SF.ui, fontWeight: 600, fontSize: 26, color: S.ink3}}>Cash in the bank after Black Friday</div>
+        <div style={{fontFamily: SF.display, fontWeight: 600, fontSize: 112, letterSpacing: -3, lineHeight: 1, color: below ? S.danger : S.ink, fontVariantNumeric: 'tabular-nums'}}>{gbp(v)}</div></div>
+      {slam > 0 ? <div style={{opacity: Math.min(1, slam * 3), transform: `scale(${1.12 - 0.12 * slam})`, background: S.danger, color: '#fff', borderRadius: 18, padding: '14px 22px', textAlign: 'center', boxShadow: shadowNight}}>
+        <div style={{fontFamily: SF.display, fontWeight: 600, fontSize: 44, lineHeight: 1}}>Below</div><div style={{fontFamily: SF.ui, fontWeight: 600, fontSize: 28}}>your £5,000 buffer</div></div>
+        : <div style={{textAlign: 'right', fontFamily: SF.ui, fontWeight: 600, fontSize: 26, color: S.ink3}}>Buffer<br /><span style={{fontFamily: SF.display, fontSize: 40, color: S.ink}}>£5,000</span></div>}
     </div>
     {ROWS.map((r, i) => {
-      const q = ramp(t, r.s - 0.08, 0.75);
+      const q = ramp(t, r.s - 0.06, 0.6);
       const hl = interpolate(ramp(t, r.s, 1.8), [0, 0.15, 1], [0, 1, 0.2]);
-      return <div key={i} style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 16px', borderTop: `2px solid ${S.mist}`, borderRadius: 12, background: `rgba(229,154,67,${0.22 * hl})`, opacity: 0.18 + 0.82 * q, transform: `translateX(${(1 - q) * 30}px)`}}>
-        <div style={{display: 'flex', alignItems: 'baseline', gap: 18}}>
-          <span style={{fontFamily: SF.ui, fontWeight: 600, fontSize: 24, color: S.amber}}>{r.n}</span>
-          <div><div style={{fontFamily: SF.display, fontWeight: 600, fontSize: 42, color: S.ink, lineHeight: 1.05}}>{r.label}</div>
-            <div style={{fontFamily: SF.body, fontSize: 24, color: S.ink3}}>{r.sub}</div></div></div>
-        <div style={{fontFamily: SF.display, fontWeight: 600, fontSize: 46, color: S.danger, fontVariantNumeric: 'tabular-nums'}}>−£{r.amt.toLocaleString('en-GB')}</div>
+      const c = ramp(t, r.chipT, 0.45);
+      return <div key={i} style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 14px', borderTop: `2px solid ${S.mist}`, borderRadius: 12, background: `rgba(229,154,67,${0.22 * hl})`, opacity: 0.16 + 0.84 * q, transform: `translateX(${(1 - q) * 30}px)`}}>
+        <div style={{display: 'flex', alignItems: 'baseline', gap: 16}}>
+          <span style={{fontFamily: SF.ui, fontWeight: 600, fontSize: 26, color: S.amber}}>{r.n}</span>
+          <div><div style={{fontFamily: SF.display, fontWeight: 600, fontSize: 46, color: S.ink, lineHeight: 1.05}}>{r.label}</div>
+            <div style={{fontFamily: SF.body, fontSize: 28, color: S.ink3}}>{r.sub}</div></div></div>
+        <div style={{display: 'flex', alignItems: 'center', gap: 14}}>
+          <span style={{opacity: c, transform: `translateY(${(1 - c) * 10}px) scale(${0.9 + 0.1 * c})`, fontFamily: SF.ui, fontWeight: 600, fontSize: 24, color: S.teal, background: S.teal50, borderRadius: 20, padding: '6px 14px'}}>{r.chip}</span>
+          <div style={{fontFamily: SF.display, fontWeight: 600, fontSize: 48, color: S.danger, fontVariantNumeric: 'tabular-nums'}}>−£{r.amt.toLocaleString('en-GB')}</div></div>
       </div>;
     })}
-    <div style={{fontFamily: SF.ui, fontWeight: 500, fontSize: 19, color: S.ink3, marginTop: 8}}>Sample, fictional store · reporting and analysis, not advice</div>
-    {(() => { const b = ramp(t, RESTOCK + 0.85, 0.45); return b > 0 && <div style={{position: 'absolute', top: 150, right: -20, transform: `rotate(5deg) scale(${0.7 + 0.3 * b})`, opacity: b, background: S.danger, color: '#fff', borderRadius: 14, padding: '10px 18px', fontFamily: SF.ui, fontWeight: 600, fontSize: 26, boxShadow: shadowNight}}>Below your buffer</div>; })()}
+    <div style={{fontFamily: SF.ui, fontWeight: 500, fontSize: 21, color: S.ink3, marginTop: 6}}>Example numbers · sample, fictional store · reporting and analysis, not advice</div>
   </div>;
 };
 
-// ---- scene 3: cash forecast card (site hero style) ----
-const WEEKS = ['1 Dec', '8 Dec', '15 Dec', '22 Dec', '29 Dec', '5 Jan', '12 Jan', '19 Jan', '26 Jan', '2 Feb', '9 Feb', '16 Feb', '23 Feb'];
-const BAL = [18400, 18400, 12400, 11600, 10600, 9900, 5200, 5200, 5200, 5200, 2133, 2133, 2133];
-const DROPS = [{w: 2, n: '04'}, {w: 4, n: '01'}, {w: 6, n: '02'}, {w: 10, n: '03'}];
-const CashCard: React.FC = () => {
-  const {t} = useT();
-  const W = 820, H = 380, maxV = 20000;
-  const X = (i: number) => (i / 12) * W; const Y = (v: number) => 20 + (H - 40) * (1 - v / maxV);
-  let d = `M${X(0)},${Y(BAL[0])}`;
-  for (let i = 1; i <= 12; i++) { const x0 = X(i - 1), x1 = X(i), y0 = Y(BAL[i - 1]), y1 = Y(BAL[i]); const m = (x1 - x0) * 0.5; d += ` C${x0 + m},${y0} ${x1 - m},${y1} ${x1},${y1}`; }
-  const area = d + ` L${X(12)},${H} L0,${H} Z`;
-  const card = ramp(t, SC.calIn + 0.05, 0.7);
-  const prog = ramp(t, SC.calIn + 0.35, 1.15);
-  const lowT = SC.calIn + 0.35 + 1.15 * 0.84;
-  const low = ramp(t, lowT, 0.5);
-  return <div style={{position: 'absolute', top: 150, left: 80, width: 920, background: '#fff', borderRadius: 26, boxShadow: shadowNight, padding: '30px 40px 26px', opacity: card, transform: `translateY(${(1 - card) * 60}px)`}}>
-    <div style={{display: 'flex', justifyContent: 'space-between', fontFamily: SF.ui, fontWeight: 600, fontSize: 24, color: S.ink3}}><span>Cash in the bank · next 13 weeks</span><span>Sample store</span></div>
-    <div style={{display: 'flex', alignItems: 'baseline', gap: 18, margin: '8px 0 18px'}}>
-      <div style={{fontFamily: SF.display, fontWeight: 600, fontSize: 64, color: S.ink, letterSpacing: -1.5}}>Dec → Feb</div>
-      <div style={{opacity: low, transform: `scale(${0.85 + 0.15 * low})`, background: '#FBEBD8', color: S.amberInk || '#8A4E0E', borderRadius: 30, padding: '6px 18px', fontFamily: SF.ui, fontWeight: 600, fontSize: 26}}><span style={{display: 'inline-block', width: 12, height: 12, borderRadius: 6, background: S.amberLit, marginRight: 10, verticalAlign: 2}} />Low £2,133 · w/c 9 Feb</div>
+// ---------- scene 3: cash calendar ----------
+const MONTHS = [
+  {m: 'December', items: [{t: 0.14, label: 'Restock', amt: '−£6,000', when: 'mid-Dec'}, {t: 0.34, label: 'Returns', amt: '−£2,500', when: 'late Dec'}]},
+  {m: 'January', items: [{t: 0.54, label: 'Ad card', amt: '−£4,700', when: '12 Jan'}]},
+  {m: 'February', items: [{t: 0.74, label: 'VAT', amt: '−£3,067', when: '7 Feb'}]},
+];
+const CAL_LOW = 0.92;
+const Calendar: React.FC = () => {
+  const {t, fps} = useT();
+  const s0 = SC.calIn;
+  const title = ramp(t, s0, 0.5);
+  const low = ramp(t, s0 + CAL_LOW, 0.45);
+  return <div style={{position: 'absolute', top: 232, left: 50, width: 980}}>
+    <div style={{opacity: title, transform: `translateY(${(1 - title) * 20}px)`, display: 'flex', alignItems: 'baseline', justifyContent: 'space-between'}}>
+      <div style={{fontFamily: SF.display, fontWeight: 500, fontSize: 64, color: S.linen, letterSpacing: -2}}>Your cash calendar</div>
+      <div style={{fontFamily: SF.ui, fontWeight: 600, fontSize: 24, color: S.onNight2}}>Example numbers</div></div>
+    <div style={{display: 'flex', gap: 18, marginTop: 26}}>
+      {MONTHS.map((mo, i) => { const c = ramp(t, s0 + 0.05 + i * 0.06, 0.5);
+        return <div key={i} style={{flex: 1, height: 380, background: 'rgba(246,243,238,0.08)', border: '2px solid rgba(246,243,238,0.18)', borderRadius: 22, padding: 16, opacity: c, transform: `translateY(${(1 - c) * 30}px)`}}>
+          <div style={{fontFamily: SF.ui, fontWeight: 600, fontSize: 30, color: S.onNight2, marginBottom: 12}}>{mo.m}</div>
+          {mo.items.map((it, j) => { const q = ramp(t, s0 + it.t, 0.45); return <div key={j} style={{opacity: q, transform: `translateY(${(1 - q) * -40}px)`, background: '#fff', borderRadius: 16, padding: '12px 14px', marginBottom: 12, boxShadow: shadowNight}}>
+            <div style={{fontFamily: SF.ui, fontWeight: 600, fontSize: 20, color: S.ink3}}>{it.when}</div>
+            <div style={{fontFamily: SF.display, fontWeight: 600, fontSize: 34, color: S.ink, lineHeight: 1.05}}>{it.label}</div>
+            <div style={{fontFamily: SF.display, fontWeight: 600, fontSize: 32, color: S.danger}}>{it.amt}</div></div>; })}
+        </div>; })}
     </div>
-    <svg width={W} height={H + 40} style={{overflow: 'visible'}}>
-      <defs>
-        <clipPath id="rev"><rect x={0} y={-40} width={W * prog} height={H + 80} /></clipPath>
-        <linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor={S.teal} stopOpacity={0.16} /><stop offset="1" stopColor={S.teal} stopOpacity={0} /></linearGradient>
-      </defs>
-      <line x1={0} x2={W} y1={Y(BUFFER)} y2={Y(BUFFER)} stroke={S.line2} strokeWidth={2.5} strokeDasharray="8 9" />
-      <text x={W} y={Y(BUFFER) - 10} textAnchor="end" fontFamily="Instrument Sans" fontWeight={600} fontSize={22} fill={S.ink3}>£5,000 buffer</text>
-      <g clipPath="url(#rev)">
-        <path d={area} fill="url(#fill)" />
-        <path d={d} fill="none" stroke={S.teal} strokeWidth={6} strokeLinecap="round" />
-      </g>
-      {DROPS.map((dr, i) => { const q = interpolate(prog * 12, [dr.w - 0.3, dr.w + 0.5], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-        const x = X(dr.w - 0.5), y = Y((BAL[dr.w - 1] + BAL[dr.w]) / 2);
-        return i < 3 && <g key={i} opacity={q} transform={`translate(${x + 26},${y - 6}) scale(${0.7 + 0.3 * q})`}><circle r={19} fill={S.teal50} stroke={S.teal} strokeWidth={2} /><text y={7} textAnchor="middle" fontFamily="Instrument Sans" fontWeight={600} fontSize={19} fill={S.teal}>{dr.n}</text></g>; })}
-      <g opacity={low} transform={`translate(${X(10)},${Y(2133)})`}><circle r={22 * (1 - low) + 11} fill={S.amberLit} opacity={0.25 * (1 - low) + 0.2} /><circle r={11} fill={S.amberLit} stroke="#fff" strokeWidth={4} /></g>
-      {['Dec', 'Jan', 'Feb'].map((m, i) => <text key={m} x={X([0, 4.3, 9.1][i])} y={H + 32} fontFamily="Instrument Sans" fontWeight={600} fontSize={24} fill={S.ink3}>{m}</text>)}
-    </svg>
-    <div style={{fontFamily: SF.ui, fontWeight: 500, fontSize: 20, color: S.ink3, marginTop: 6}}>Example numbers · numbered dots match the audit rows</div>
+    <div style={{marginTop: 24, opacity: low, transform: `scale(${1.08 - 0.08 * low})`, background: S.amberLit, borderRadius: 22, padding: '18px 28px', display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', boxShadow: shadowNight}}>
+      <span style={{fontFamily: SF.ui, fontWeight: 700, fontSize: 30, color: S.ink}}>Lowest point</span>
+      <span style={{fontFamily: SF.display, fontWeight: 600, fontSize: 52, color: S.ink, letterSpacing: -1}}>£2,133 · w/c 9 Feb</span></div>
   </div>;
 };
 
-// ---- scene 4: full-screen CTA ----
+// ---------- scene 4: full-screen CTA ----------
 const CTA: React.FC = () => {
   const {t} = useT();
   const s0 = SC.ctaIn;
-  const typed = 'SHEET'.slice(0, Math.max(0, Math.min(5, Math.floor((t - (s0 + 0.45)) / 0.1))));
-  const h1 = ramp(t, s0 + 0.15, 0.8); const box = ramp(t, s0 + 0.3, 0.7); const card = ramp(t, at('sheet', 2) - 0.15, 0.8); const sign = ramp(t, 22.6, 0.8);
-  return <AbsoluteFill style={{padding: '0 90px', justifyContent: 'center'}}>
-    <div style={{opacity: h1, transform: `translateY(${(1 - h1) * 30}px)`, filter: `blur(${(1 - h1) * 8}px)`, fontFamily: SF.display, fontWeight: 500, fontSize: 96, letterSpacing: -3, lineHeight: 1.02}}>
-      <div style={{color: S.linen}}>Comment <span style={{color: S.amberLit}}>SHEET</span></div>
-      <div style={{color: S.onNight2}}>for the free cash sheet</div></div>
-    <div style={{marginTop: 60, opacity: box, transform: `translateY(${(1 - box) * 30}px)`, background: '#fff', borderRadius: 44, padding: '24px 32px', display: 'flex', alignItems: 'center', gap: 22, boxShadow: shadowNight}}>
-      <div style={{width: 60, height: 60, borderRadius: 30, background: S.teal50, flexShrink: 0}} />
-      <div style={{flex: 1, fontFamily: SF.ui, fontWeight: 600, fontSize: 46, color: typed ? S.ink : S.ink3}}>{typed || 'Add a comment…'}<span style={{opacity: Math.floor(t * 3) % 2 ? 1 : 0, color: S.teal}}>|</span></div>
-      <div style={{fontFamily: SF.ui, fontWeight: 600, fontSize: 34, color: typed.length === 5 ? S.teal : S.line2}}>Post</div>
+  const typed = 'SHEET'.slice(0, Math.max(0, Math.min(5, Math.floor((t - (s0 + 0.35)) / 0.09))));
+  const h1 = ramp(t, s0 + 0.05, 0.6); const box = ramp(t, s0 + 0.2, 0.6); const card = ramp(t, s0 + 0.9, 0.7); const sign = ramp(t, 22.3, 0.7);
+  return <AbsoluteFill style={{padding: '0 70px', justifyContent: 'center'}}>
+    <div style={{opacity: h1, transform: `translateY(${(1 - h1) * 24}px)`}}>
+      <div style={{fontFamily: SF.display, fontWeight: 600, fontSize: 124, letterSpacing: -4, lineHeight: 0.98, color: S.linen}}>Comment<br /><span style={{color: S.amberLit}}>SHEET</span></div>
+      <div style={{fontFamily: SF.display, fontWeight: 500, fontSize: 50, letterSpacing: -1.2, lineHeight: 1.15, color: S.onNight2, marginTop: 20}}>I’ll send you the free cash sheet</div></div>
+    <div style={{marginTop: 54, opacity: box, transform: `translateY(${(1 - box) * 24}px)`, background: '#fff', borderRadius: 48, padding: '28px 36px', display: 'flex', alignItems: 'center', gap: 24, boxShadow: shadowNight}}>
+      <div style={{width: 70, height: 70, borderRadius: 35, background: S.teal50, flexShrink: 0}} />
+      <div style={{flex: 1, fontFamily: SF.ui, fontWeight: 600, fontSize: 54, color: typed ? S.ink : S.ink3}}>{typed || 'Add a comment…'}<span style={{opacity: Math.floor(t * 3) % 2 ? 1 : 0, color: S.teal}}>|</span></div>
+      <div style={{fontFamily: SF.ui, fontWeight: 600, fontSize: 40, color: typed.length === 5 ? S.teal : S.line2}}>Post</div>
     </div>
-    <div style={{marginTop: 44, opacity: card, transform: `translateY(${(1 - card) * 50}px) rotate(${-1.5 * card}deg)`, background: '#fff', borderRadius: 24, boxShadow: shadowNight, padding: 28, display: 'flex', gap: 28, alignItems: 'center'}}>
-      <div style={{width: 250, height: 180, borderRadius: 12, border: `2px solid ${S.mist}`, background: `repeating-linear-gradient(0deg, ${S.mist} 0 2px, transparent 2px 30px), repeating-linear-gradient(90deg, ${S.mist} 0 2px, transparent 2px 62px)`, position: 'relative'}}>
-        <svg width={250} height={180} style={{position: 'absolute'}}><path d="M10,40 C60,40 60,80 100,85 C140,90 150,130 180,132 C210,134 220,140 240,140" stroke={S.teal} strokeWidth={5} fill="none" /><circle cx={180} cy={132} r={9} fill={S.amberLit} stroke="#fff" strokeWidth={3} /></svg></div>
-      <div><div style={{fontFamily: SF.ui, fontWeight: 600, fontSize: 26, color: S.amber}}>FREE · Excel</div>
-        <div style={{fontFamily: SF.display, fontWeight: 600, fontSize: 54, color: S.ink, lineHeight: 1.05, letterSpacing: -1}}>The cash sheet</div>
-        <div style={{fontFamily: SF.body, fontSize: 27, color: S.ink3}}>Map every wave, week by week</div></div>
+    <div style={{marginTop: 44, opacity: card, transform: `translateY(${(1 - card) * 50}px) rotate(${-1.2 * card}deg)`, background: '#fff', borderRadius: 30, boxShadow: shadowNight, padding: 36, display: 'flex', gap: 34, alignItems: 'center'}}>
+      <div style={{width: 320, height: 224, borderRadius: 14, border: `2px solid ${S.mist}`, background: `repeating-linear-gradient(0deg, ${S.mist} 0 2px, transparent 2px 37px), repeating-linear-gradient(90deg, ${S.mist} 0 2px, transparent 2px 80px)`, position: 'relative', flexShrink: 0}}>
+        <svg width={320} height={224} style={{position: 'absolute'}}><path d="M12,48 C74,48 74,98 128,104 C180,110 192,160 230,162 C268,164 282,172 308,172" stroke={S.teal} strokeWidth={6} fill="none" /><circle cx={230} cy={162} r={12} fill={S.amberLit} stroke="#fff" strokeWidth={4} /></svg></div>
+      <div><div style={{fontFamily: SF.ui, fontWeight: 700, fontSize: 28, color: S.amber}}>FREE · Excel</div>
+        <div style={{fontFamily: SF.display, fontWeight: 600, fontSize: 64, color: S.ink, lineHeight: 1.02, letterSpacing: -1.5}}>The cash sheet</div>
+        <div style={{fontFamily: SF.body, fontSize: 30, color: S.ink3, marginTop: 6}}>Your 13 weeks, mapped</div></div>
     </div>
-    <div style={{marginTop: 90, opacity: sign, display: 'flex', alignItems: 'center', gap: 22}}>
-      <div style={{width: 64, height: 64, borderRadius: 16, background: S.linen, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: SF.display, fontWeight: 600, fontSize: 36, color: S.teal}}>M</div>
-      <div style={{fontFamily: SF.display, fontWeight: 500, fontSize: 46, color: S.linen, letterSpacing: -1, lineHeight: 1.1}}>Your real cash,<br /><span style={{color: S.onNight2}}>every Monday.</span></div>
+    <div style={{marginTop: 64, opacity: sign, display: 'flex', alignItems: 'center', gap: 24}}>
+      <div style={{width: 84, height: 84, borderRadius: 20, background: S.linen, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: SF.display, fontWeight: 600, fontSize: 46, color: S.teal}}>M</div>
+      <div><div style={{fontFamily: SF.display, fontWeight: 600, fontSize: 46, color: S.linen, letterSpacing: -1}}>Monday Numbers</div>
+        <div style={{fontFamily: SF.display, fontWeight: 500, fontSize: 40, color: S.onNight2}}>Your real cash, every Monday.</div></div>
     </div>
   </AbsoluteFill>;
 };
 
-// ---- sound design (bundled CC0 library: Kenney + Freesound) ----
-type Cue = [number, string, number];
+// ---------- sound design (Mixkit full-quality WAV) ----------
+type Cue = [number, string, number, number?]; // time, file, volume, max seconds
+const tickRoll = (s: number): Cue[] => { const out: Cue[] = []; let x = s; for (let k = 0; k < 9; k++) { out.push([x, 'click', 0.14 - k * 0.008, 0.2]); x += 0.03 + k * 0.012; } return out; };
 export const CUES: Cue[] = [
   [0.0, 'subhit', 0.55], [0.05, 'pop', 0.22],
   [SC.auditIn - 0.1, 'whoosh', 0.3],
-  ...ROWS.map((r): Cue => [r.s - 0.04, 'click', 0.22]),
-  [T.never - 1.49, 'riser', 0.32], [T.never - 0.01, 'subhit', 0.6], [T.never - 0.01, 'deepimpact', 0.42],
-  [RESTOCK + 0.85, 'heartbeat', 0.35],
+  ...ROWS.map((r): Cue => [r.s - 0.04, 'click', 0.24, 0.2]),
+  ...ROWS.flatMap((r) => tickRoll(r.roll)),
+  [T.never - 0.01, 'subhit', 0.42],
+  [BREACH - 1.49, 'riser', 0.2], [BREACH - 0.01, 'subhit', 0.62], [BREACH - 0.01, 'deepimpact', 0.42],
   [SC.calIn - 0.1, 'sweep', 0.28],
-  [SC.ctaIn - 0.1, 'whoosh', 0.28], [SC.ctaIn + 0.45, 'typing', 0.26], [at('sheet', 2) - 0.15, 'pop', 0.25], [22.6, 'confirm', 0.22],
+  ...MONTHS.flatMap((mo) => mo.items.map((it): Cue => [SC.calIn + it.t, 'click', 0.2, 0.2])),
+  [SC.calIn + CAL_LOW, 'subhit', 0.32],
+  [SC.ctaIn - 0.05, 'whoosh', 0.26], [SC.ctaIn + 0.35, 'typing', 0.24, 0.5], [SC.ctaIn + 0.9, 'pop', 0.22], [22.3, 'subhit', 0.2],
 ];
 const Sfx: React.FC = () => {
   const {fps} = useVideoConfig();
-  return <>{CUES.map(([s, f, v], i) => <Sequence key={i} from={Math.max(0, Math.round(s * fps))} durationInFrames={Math.round((f === 'typing' ? 0.55 : 2.6) * fps)}><Audio src={staticFile(`sfx/${f}.wav`)} volume={v} /></Sequence>)}</>;
+  return <>{CUES.map(([s, f, v, max], i) => { const d = max ?? 2.6; const n = Math.round(d * fps);
+    return <Sequence key={i} from={Math.max(0, Math.round(s * fps))} durationInFrames={n}>
+      <Audio src={staticFile(`sfx/${f}.wav`)} volume={(fr) => v * interpolate(fr, [n - 2, n], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} /></Sequence>; })}</>;
 };
 
-export const FINAL_FRAMES = Math.ceil(DUR * 30) + 36;
+export const FINAL_FRAMES = Math.round(24.3 * 30);
 export const Final: React.FC = () => {
   const {t} = useT();
-  const beats = [0, T.returns, T.card - 0.25, T.vat, T.never, RESTOCK, PUT, COMMENT];
-  let bi = 0; beats.forEach((b, i) => { if (t >= b - 0.02) bi = i; });
-  const zoom = bi % 2 ? 1.07 : 1.0;
   const paper = t >= SC.auditIn && t < SC.calIn;
+  const hookOut = 1 - ramp(t, SC.auditIn - 0.3, 0.25);
   return <AbsoluteFill style={{background: S.night3}}>
-    <AbsoluteFill style={{top: 820, overflow: 'hidden'}}><div style={{position: 'absolute', top: -420, transform: `scale(${zoom})`, transformOrigin: '540px 880px'}}><Face /></div></AbsoluteFill>
-    <Panel bg={nightBg} s={0} e={SC.auditIn + 0.45}>
-      <div style={{position: 'absolute', top: 150, left: 80, width: 920}}><HookText size={98} /><div style={{marginTop: 44}}><HookPicture w={560} /></div></div>
+    <AbsoluteFill style={{top: 820, overflow: 'hidden'}}><div style={{position: 'absolute', top: -480, transform: `scale(${zoomAt(t)})`, transformOrigin: '540px 1000px'}}><Face /></div></AbsoluteFill>
+    <Panel bg={nightBg} s={0} e={SC.auditIn + 0.6}>
+      <div style={{position: 'absolute', top: 250, left: 80, width: 920, opacity: hookOut}}><HookText size={98} /><div style={{marginTop: 34}}><HookPicture w={600} /></div></div>
     </Panel>
-    <Panel bg={S.paper} s={SC.auditIn} e={SC.calIn + 0.45}><AuditSheet /></Panel>
-    <Panel bg={nightBg} s={SC.calIn} e={SC.ctaIn + 0.6}><CashCard /></Panel>
-    <Panel bg={nightBg} s={SC.ctaIn} e={99} full><CTA /></Panel>
-    {t < SC.ctaIn + 0.2 && <Cap y={paper ? 950 : 900} style={paper ? 'light' : 'night'} />}
+    <Panel bg={S.paper} s={SC.auditIn} e={SC.calIn + 0.6}><AuditSheet /></Panel>
+    <Panel bg={nightBg} s={SC.calIn} e={SC.ctaIn + 0.3}><Calendar /></Panel>
+    {t < SC.ctaIn + 0.2 && <Cap y={1000} style={paper ? 'light' : 'night'} />}
     <Glow s={T.never} />
+    <Glow s={BREACH} color="190,60,40" />
+    {t >= SC.ctaIn && <AbsoluteFill style={{background: nightBg, opacity: ramp(t, SC.ctaIn, 0.18)}}><CTA /></AbsoluteFill>}
     <Sfx />
   </AbsoluteFill>;
 };

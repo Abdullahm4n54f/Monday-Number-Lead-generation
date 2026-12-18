@@ -9,7 +9,7 @@ const extra: W[] = [
   {s: offs[offs.length - 2] + 0.04, e: offs[offs.length - 2] + 0.3, t: 'Put'},
   {s: offs[offs.length - 1] + 0.04, e: offs[offs.length - 1] + 0.45, t: 'Comment'},
 ];
-export const WORDS: W[] = [...raw.map(([s, e, t]) => ({s, e, t})), ...extra].sort((x, y) => x.s - y.s);
+export const WORDS: W[] = [...raw.map(([s, e, t]) => ({s, e, t: t === 'we' && s > 15 && s < 17 ? "you'll" : t})), ...extra].sort((x, y) => x.s - y.s);
 export const DUR = (data as any).dur as number;
 export const KEY = new Set(['money', 'leaves', 'returns', 'four', 'card', 'statement', 'vat', 'sixth', 'never', 'yours', 'restock', 'tonight', 'sheet']);
 export const clean = (t: string) => t.replace(/[.,!?]/g, '');
@@ -20,7 +20,7 @@ export const at = (word: string, n = 1) => {
 // chunks of 1-2 words, break on punctuation
 export type Chunk = {s: number; e: number; words: W[]};
 // hand-set caption phrases (word counts, in order) - break by meaning, never mid-phrase
-const PHRASES = [2, 3, 4, 1, 2, 5, 3, 4, 5, 1, 2, 4, 2, 2, 2, 2, 5, 3, 4, 2, 4, 3, 1, 2, 4, 2, 4, 3];
+const PHRASES = [2, 3, 4, 1, 7, 3, 4, 5, 1, 6, 2, 4, 2, 5, 3, 4, 2, 4, 4, 2, 4, 6, 3];
 export const CHUNKS: Chunk[] = (() => {
   const out: Chunk[] = []; let k = 0;
   const total = PHRASES.reduce((x, y) => x + y, 0);
