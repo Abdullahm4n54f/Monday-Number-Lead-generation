@@ -125,6 +125,16 @@ Abdullah generates these himself and hands you the files; you cannot log in for 
 Write him a ready-to-paste prompt (9:16, palette colours, no text, no logos) when a
 script needs a shot. Check exports for watermarks before use.
 
+## Sound design rules (Abdullah's feedback, 18 Dec 2026)
+
+- NEVER use the sound-effects skill's bundled OGG previews or any compressed/preview SFX. Only full-quality
+  WAV (44.1/48 kHz, 16/24-bit). Mixkit full WAVs: https://assets.mixkit.co/active_storage/sfx/<id>/<id>.wav
+  (Mixkit SFX Free License: OK in social videos, never commit or redistribute the files).
+- Fewer, deliberate sounds that follow the motion: whoosh on panel transitions, one very soft click per card,
+  a riser (reversed whoosh) into ONE bass drop on the payoff line, typing on the typed CTA. No sound on every word.
+- Ending CTA is full screen (no face), held ~1 s after the voice ends. Don't cram 3 scenes into the last 6 s.
+- Always edit from Abdullah's ORIGINAL file (1080p HDR, Google Drive). Chat uploads arrive as 720p SDR.
+
 ## Seeing a reference Reel
 
 The doc's "Reference Reel library" has links. To study one: run Apify actor
