@@ -1,5 +1,7 @@
 import '@fontsource/funnel-display/500.css';
 import '@fontsource/funnel-display/600.css';
+import '@fontsource/funnel-display/700.css';
+import '@fontsource/funnel-display/800.css';
 import '@fontsource/instrument-sans/500.css';
 import '@fontsource/instrument-sans/600.css';
 import '@fontsource/instrument-sans/700.css';

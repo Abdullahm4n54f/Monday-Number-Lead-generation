@@ -229,16 +229,16 @@ const Sfx: React.FC<{simple?: boolean}> = ({simple}) => {
 };
 
 export const FINAL_FRAMES = Math.round(24.3 * 30);
-export const Final: React.FC<{variant?: 'audit' | 'simple'}> = ({variant = 'audit'}) => {
+export const Final: React.FC<{variant?: 'audit' | 'simple'; faceSrc?: string}> = ({variant = 'audit', faceSrc = 'face.mp4'}) => {
   const {t} = useT();
   const simple = variant === 'simple';
   const paper = t >= SC.auditIn && t < SC.calIn;
   const hookOut = 1 - ramp(t, SC.auditIn + 0.12, 0.3);
   return <VCtx.Provider value={variant}><AbsoluteFill style={{background: S.night3}}>
-    {simple ? <AbsoluteFill style={{top: 860, overflow: 'hidden'}}><div style={{position: 'absolute', top: -430}}><Face /></div></AbsoluteFill>
-    : <AbsoluteFill style={{top: 820, overflow: 'hidden'}}><div style={{position: 'absolute', top: -480, transform: `scale(${zoomAt(t)})`, transformOrigin: '540px 1000px'}}><Face /></div></AbsoluteFill>}
+    {simple ? <AbsoluteFill style={{top: 860, overflow: 'hidden'}}><div style={{position: 'absolute', top: -430}}><Face src={faceSrc} /></div></AbsoluteFill>
+    : <AbsoluteFill style={{top: 820, overflow: 'hidden'}}><div style={{position: 'absolute', top: -480, transform: `scale(${zoomAt(t)})`, transformOrigin: '540px 1000px'}}><Face src={faceSrc} /></div></AbsoluteFill>}
     <Panel bg={nightBg} s={0} e={SC.auditIn + 0.6}>
-      <div style={{position: 'absolute', top: 250, left: 60, width: 980, opacity: hookOut}}><HookText size={88} /><div style={{marginTop: 34}}><HookPicture w={560} /></div></div>
+      <div style={{position: 'absolute', top: 214, left: 70, width: 960, opacity: hookOut}}><HookText size={92} /><div style={{marginTop: 30}}><HookPicture w={simple ? 470 : 540} /></div></div>
     </Panel>
     <Panel bg={S.paper} s={SC.auditIn} e={SC.calIn + 0.6}>{variant === 'simple' ? <SimpleWaves /> : <AuditSheet />}</Panel>
     <Panel bg={nightBg} s={SC.calIn} e={SC.ctaIn + 0.3}><Timeline /></Panel>

@@ -22,8 +22,8 @@ const cashAt = (t: number) => {
 };
 
 // ---------- shared pieces ----------
-export const Face: React.FC<{style?: React.CSSProperties; scale?: number}> = ({style, scale = 1}) => (
-  <OffthreadVideo src={staticFile('face.mp4')} style={{width: 1080 * scale, height: 1920 * scale, ...style}} />
+export const Face: React.FC<{style?: React.CSSProperties; scale?: number; src?: string}> = ({style, scale = 1, src = 'face.mp4'}) => (
+  <OffthreadVideo src={staticFile(src)} style={{width: 1080 * scale, height: 1920 * scale, ...style}} />
 );
 const hasHookImg = getStaticFiles().some((f) => f.name === 'hook.png');
 
@@ -37,28 +37,31 @@ export const HookPicture: React.FC<{w?: number; dark?: boolean}> = ({w = 520}) =
   const bars = [22, 30, 26, 38, 44, 100, 92, 70];
   return <div style={{...box, padding: '26px 30px'}}>
     <div style={{display: 'flex', justifyContent: 'space-between', fontFamily: SF.ui, fontWeight: 600, fontSize: 24, color: S.ink3}}><span>Black Friday weekend</span><span style={{color: '#2E7D5B'}}>▲ 212%</span></div>
-    <div style={{fontFamily: SF.display, fontWeight: 600, fontSize: 80, color: S.ink, letterSpacing: -2, marginTop: 4, fontVariantNumeric: 'tabular-nums'}}>{gbp(v)}</div>
+    <div style={{fontFamily: SF.display, fontWeight: 700, fontSize: Math.round(w * 0.15), color: S.ink, letterSpacing: -2, marginTop: 4, fontVariantNumeric: 'tabular-nums'}}>{gbp(v)}</div>
     <div style={{fontFamily: SF.ui, fontWeight: 500, fontSize: 22, color: S.ink3, marginTop: -4}}>Total sales · sample store</div>
-    <div style={{display: 'flex', alignItems: 'flex-end', gap: 10, height: 90, marginTop: 18}}>
+    <div style={{display: 'flex', alignItems: 'flex-end', gap: 10, height: Math.round(w * 0.15), marginTop: 16}}>
       {bars.map((b, i) => <div key={i} style={{flex: 1, height: `${b * ramp(t, 0.15 + i * 0.06, 0.5)}%`, borderRadius: 6, background: i >= 5 ? S.teal : S.mist}} />)}
     </div>
   </div>;
 };
 
-// two-tone Funnel Display hook text, word-by-word blur-in (site hero style)
-export const HookText: React.FC<{size?: number; align?: 'left' | 'center'; onLight?: boolean}> = ({size = 92, align = 'left', onLight}) => {
+// hook text: bold, highlighted key words (amber marker on "Black Friday", amber "money", serif "leaves")
+export const HookText: React.FC<{size?: number; align?: 'left' | 'center'; onLight?: boolean}> = ({size = 96, align = 'left', onLight}) => {
   const {t} = useT();
   const words = WORDS.filter((w) => w.s < T.returns - 0.05);
-  const line = (ws: typeof words, off: number) => <div>{ws.map((w, j) => {
-    const i = j + off;
-    const p = ramp(t, w.s - 0.08, 0.45);
-    const second = i >= 5; const k = clean(w.t).toLowerCase();
-    const color = k === 'leaves' ? S.amberLit : second ? (onLight ? S.ink3 : S.onNight2) : (onLight ? S.ink : S.linen);
-    const serif = k === 'leaves' ? {fontFamily: '"Instrument Serif", serif', fontStyle: 'italic', fontSize: size * 1.12, WebkitTextStroke: `${size * 0.03}px ${color}`, letterSpacing: 0} : {};
-    return <span key={i} style={{display: 'inline-block', marginRight: size * 0.22, opacity: p, filter: `blur(${(1 - p) * 10}px)`, transform: `translateY(${(1 - p) * 24}px)`, color, ...serif}}>{clean(w.t)}{i === 4 ? '.' : ''}</span>;
-  })}</div>;
-  return <div style={{fontFamily: SF.display, fontWeight: 500, fontSize: size, lineHeight: 1.04, letterSpacing: -2.5, textAlign: align}}>
-    {line(words.slice(0, 2), 0)}{line(words.slice(2, 5), 2)}{line(words.slice(5), 5)}
+  const W = (i: number) => words[i];
+  const pin = (w: typeof words[0], d = 0.4) => ramp(t, (w ? w.s : 0) - 0.08, d);
+  const span = (i: number, st: React.CSSProperties = {}) => { const w = W(i); if (!w) return null; const p = pin(w);
+    return <span key={i} style={{display: 'inline-block', marginRight: '0.22em', opacity: p, transform: `translateY(${(1 - p) * 18}px)`, ...st}}>{clean(w.t)}{i === 4 ? '.' : ''}</span>; };
+  const mark = ramp(t, 0.1, 0.5);
+  const base = onLight ? S.ink : S.linen; const soft = onLight ? S.ink3 : S.onNight2;
+  return <div style={{fontFamily: SF.display, letterSpacing: -2.5, textAlign: align, lineHeight: 1.04}}>
+    <div style={{position: 'relative', display: 'inline-block', fontWeight: 800, fontSize: size * 1.16, color: S.ink, padding: '0 0.12em', marginLeft: '-0.12em'}}>
+      <div style={{position: 'absolute', left: 0, top: '12%', bottom: '6%', width: `${mark * 100}%`, background: S.amberLit, borderRadius: 10, transform: 'rotate(-1.2deg)'}} />
+      <span style={{position: 'relative'}}>{span(0, {marginRight: '0.22em'})}{span(1, {marginRight: 0})}</span>
+    </div>
+    <div style={{fontWeight: 700, fontSize: size, color: base, marginTop: size * 0.08}}>{span(2)}{span(3)}{span(4, {color: S.amberLit})}</div>
+    <div style={{fontWeight: 500, fontSize: size * 0.8, color: soft, marginTop: size * 0.04}}>{span(5)}{span(6)}{span(7)}{span(8, {fontFamily: '"Instrument Serif", serif', fontStyle: 'italic', fontWeight: 400, fontSize: '1.14em', color: S.amberLit, WebkitTextStroke: `${size * 0.024}px ${S.amberLit}`, letterSpacing: 0})}</div>
   </div>;
 };
 
