@@ -70,6 +70,13 @@
       "source": "social-media-skills/skills",
       "sourceType": "github"
     },
+    "earshot": {
+      "commit": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+      "computedHash": "4ce67786e15c6018bd50254c159494d6d70c6b051177fc4b4f9aadd5390872d7",
+      "skillPath": "skills/earshot/SKILL.md",
+      "source": "leonxlnx/earshot",
+      "sourceType": "github"
+    },
     "engagement-routine": {
       "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
       "computedHash": "a71fadb21570e2159db601f9ec58bafb8459ff492193f71349a2cf77ac763da3",
@@ -229,6 +236,13 @@
       "computedHash": "f1f1ba65c61d965ec550b17db08914bc8e7a430c0b6a0a8c414137daecf5dc0c",
       "skillPath": "skills/social-selling-and-dm/SKILL.md",
       "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "sound-effects": {
+      "commit": "3d83d987d658601d8a1269eb691622bdcd427335",
+      "computedHash": "4be0b3d6d09b0d1d60edc4110e9dd845db42f4bcf8b65b21028d0f5a087ba9c7",
+      "skillPath": "skills/sound-effects/SKILL.md",
+      "source": "barty-bart/motion-graphics",
       "sourceType": "github"
     },
     "trend-jacking": {
