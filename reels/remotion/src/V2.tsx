@@ -67,6 +67,8 @@ export const Cap: React.FC<{y: number; size?: number; style?: 'night' | 'light' 
   if (t < T.returns - 0.05 && style !== 'clean') return null; // hook text carries the first 2.5s
   const c = CHUNKS.find((k) => t >= k.s && t < k.e); if (!c) return null;
   const p = ramp(t, c.s - 0.03, 0.25);
+  const chars = c.words.map((w) => clean(w.t)).join(' ').length;
+  size = size * Math.min(1, 24 / Math.max(1, chars));
   return <div style={{position: 'absolute', top: y, width: 1080, display: 'flex', justifyContent: 'center', opacity: p, transform: `translateY(${(1 - p) * 12}px)`}}>
     <div style={{display: 'flex', gap: size * 0.28, padding: style === 'light' ? '14px 26px' : 0, background: style === 'light' ? 'rgba(250,248,244,0.94)' : 'none', borderRadius: 16, boxShadow: style === 'light' ? shadow : 'none'}}>
       {c.words.map((w, i) => {

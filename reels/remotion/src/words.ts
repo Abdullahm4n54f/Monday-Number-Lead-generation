@@ -19,13 +19,13 @@ export const at = (word: string, n = 1) => {
 };
 // chunks of 1-2 words, break on punctuation
 export type Chunk = {s: number; e: number; words: W[]};
+// hand-set caption phrases (word counts, in order) - break by meaning, never mid-phrase
+const PHRASES = [2, 3, 4, 1, 2, 5, 3, 4, 5, 1, 2, 4, 2, 2, 2, 2, 5, 3, 4, 2, 4, 3, 1, 2, 4, 2, 4, 3];
 export const CHUNKS: Chunk[] = (() => {
-  const out: Chunk[] = []; let cur: W[] = [];
-  WORDS.forEach((w, i) => {
-    cur.push(w);
-    const end = /[.,!?]$/.test(w.t) || cur.length >= 2;
-    if (end || i === WORDS.length - 1) { out.push({s: cur[0].s, e: 0, words: cur}); cur = []; }
-  });
+  const out: Chunk[] = []; let k = 0;
+  const total = PHRASES.reduce((x, y) => x + y, 0);
+  const sizes = total === WORDS.length ? PHRASES : WORDS.map(() => 1);
+  for (const n of sizes) { const ws = WORDS.slice(k, k + n); k += n; if (ws.length) out.push({s: ws[0].s, e: 0, words: ws}); }
   out.forEach((c, i) => (c.e = i < out.length - 1 ? out[i + 1].s : c.words[c.words.length - 1].e + 0.4));
   return out;
 })();

@@ -125,6 +125,17 @@ Abdullah generates these himself and hands you the files; you cannot log in for 
 Write him a ready-to-paste prompt (9:16, palette colours, no text, no logos) when a
 script needs a shot. Check exports for watermarks before use.
 
+## Review before delivery (required, Abdullah's workflow)
+
+Before sending any full edit, run TWO independent reviews (parallel sub-agents, fresh eyes), then fix and re-render:
+1. NORMAL VIEWER: busy Shopify founder scrolling with sound on. Hook stop-power, clarity, rushed/slow moments,
+   caption breaks, ad-feel, would they comment/save/send.
+2. PRO EDITOR: pacing, motion/typography, safe zones, jump cuts (before/after frames), caption phrasing,
+   sound placement and levels (loudness timeline), hook and CTA.
+Give them: frames every 0.25 s (4 contact sheets), cut-pair grid, timeline.txt (scenes, captions, SFX cues),
+momentary loudness + waveform. Apply every MUST fix, most SHOULD fixes, then do a second quick pass yourself.
+Captions are hand-set phrases (break by meaning; never split a payoff like "never yours").
+
 ## Sound design rules (Abdullah's feedback, 18 Dec 2026)
 
 - NEVER use the sound-effects skill's bundled OGG previews or any compressed/preview SFX. Only full-quality

@@ -7,7 +7,7 @@ import {at, DUR} from './words';
 // ---- timing (seconds, cut timeline) ----
 const RESTOCK = at('restock');
 const PUT = 17.66; const COMMENT = 19.72;
-const SC = {auditIn: T.returns - 0.12, calIn: PUT - 0.1, ctaIn: COMMENT - 0.08};
+export const SC = {auditIn: T.returns - 0.12, calIn: PUT - 0.1, ctaIn: COMMENT - 0.08};
 const ROWS = [
   {s: T.returns, n: '01', label: 'Returns', sub: 'arrive 2–4 weeks later', amt: 2500},
   {s: T.card - 0.25, n: '02', label: 'Ad card', sub: 'next month’s statement', amt: 4700},
@@ -132,7 +132,7 @@ const CTA: React.FC = () => {
 
 // ---- sound design (bundled CC0 library: Kenney + Freesound) ----
 type Cue = [number, string, number];
-const CUES: Cue[] = [
+export const CUES: Cue[] = [
   [0.0, 'subhit', 0.55], [0.05, 'pop', 0.22],
   [SC.auditIn - 0.1, 'whoosh', 0.3],
   ...ROWS.map((r): Cue => [r.s - 0.04, 'click', 0.22]),
