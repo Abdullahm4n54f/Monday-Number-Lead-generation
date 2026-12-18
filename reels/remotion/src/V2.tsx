@@ -3,10 +3,10 @@ import {AbsoluteFill, OffthreadVideo, Img, staticFile, interpolate, spring, Sequ
 import {S, SF, EASE, shadow, shadowNight, nightBg} from './site';
 import {at, WORDS, clean, CHUNKS, KEY} from './words';
 
-const useT = () => { const f = useCurrentFrame(); const {fps} = useVideoConfig(); return {f, fps, t: f / fps}; };
-const ramp = (t: number, s: number, d = 0.6) => interpolate(t, [s, s + d], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: EASE});
-const gbp = (v: number) => '£' + Math.round(v).toLocaleString('en-GB');
-const T = {
+export const useT = () => { const f = useCurrentFrame(); const {fps} = useVideoConfig(); return {f, fps, t: f / fps}; };
+export const ramp = (t: number, s: number, d = 0.6) => interpolate(t, [s, s + d], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: EASE});
+export const gbp = (v: number) => '£' + Math.round(v).toLocaleString('en-GB');
+export const T = {
   money: at('money'), leaves: at('leaves'), returns: at('Returns'), card: at('card'), statement: at('statement'),
   vat: at('VAT', 1), sixth: at('sixth'), never: at('never'), yours: at('yours'),
 };
@@ -22,13 +22,13 @@ const cashAt = (t: number) => {
 };
 
 // ---------- shared pieces ----------
-const Face: React.FC<{style?: React.CSSProperties; scale?: number}> = ({style, scale = 1}) => (
+export const Face: React.FC<{style?: React.CSSProperties; scale?: number}> = ({style, scale = 1}) => (
   <OffthreadVideo src={staticFile('face.mp4')} style={{width: 1080 * scale, height: 1920 * scale, ...style}} />
 );
 const hasHookImg = getStaticFiles().some((f) => f.name === 'hook.png');
 
 // HOOK PICTURE: user's image if public/hook.png exists, else a site-style sales card placeholder
-const HookPicture: React.FC<{w?: number; dark?: boolean}> = ({w = 520}) => {
+export const HookPicture: React.FC<{w?: number; dark?: boolean}> = ({w = 520}) => {
   const {t} = useT();
   const p = ramp(t, 0.05, 0.7);
   const v = interpolate(t, [0.1, 1.1], [0, 18400], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: EASE});
@@ -46,7 +46,7 @@ const HookPicture: React.FC<{w?: number; dark?: boolean}> = ({w = 520}) => {
 };
 
 // two-tone Funnel Display hook text, word-by-word blur-in (site hero style)
-const HookText: React.FC<{size?: number; align?: 'left' | 'center'; onLight?: boolean}> = ({size = 92, align = 'left', onLight}) => {
+export const HookText: React.FC<{size?: number; align?: 'left' | 'center'; onLight?: boolean}> = ({size = 92, align = 'left', onLight}) => {
   const {t} = useT();
   const words = WORDS.filter((w) => w.s < T.returns - 0.05);
   const line = (ws: typeof words, off: number) => <div>{ws.map((w, j) => {
@@ -62,7 +62,7 @@ const HookText: React.FC<{size?: number; align?: 'left' | 'center'; onLight?: bo
 };
 
 // captions in site type
-const Cap: React.FC<{y: number; size?: number; style?: 'night' | 'light' | 'clean'}> = ({y, size = 60, style = 'night'}) => {
+export const Cap: React.FC<{y: number; size?: number; style?: 'night' | 'light' | 'clean'}> = ({y, size = 60, style = 'night'}) => {
   const {t} = useT();
   if (t < T.returns - 0.05 && style !== 'clean') return null; // hook text carries the first 2.5s
   const c = CHUNKS.find((k) => t >= k.s && t < k.e); if (!c) return null;
@@ -78,7 +78,7 @@ const Cap: React.FC<{y: number; size?: number; style?: 'night' | 'light' | 'clea
   </div>;
 };
 
-const Glow: React.FC<{s: number; color?: string}> = ({s, color = '229,154,67'}) => {
+export const Glow: React.FC<{s: number; color?: string}> = ({s, color = '229,154,67'}) => {
   const {t} = useT();
   const o = interpolate(t, [s - 0.05, s + 0.12, s + 0.7], [0, 0.6, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return <AbsoluteFill style={{opacity: o, background: `radial-gradient(circle at 50% 40%, rgba(${color},.75), rgba(${color},0) 65%)`, mixBlendMode: 'screen'}} />;

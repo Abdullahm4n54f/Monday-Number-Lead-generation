@@ -6,8 +6,8 @@ const segs = (data as any).segs as [number, number][];
 const offs: number[] = []; let acc = 0;
 for (const [a, b] of segs) { offs.push(acc); acc += b - a; }
 const extra: W[] = [
-  {s: offs[10] + 0.04, e: offs[10] + 0.3, t: 'Put'},
-  {s: offs[11] + 0.04, e: offs[11] + 0.45, t: 'Comment'},
+  {s: offs[offs.length - 2] + 0.04, e: offs[offs.length - 2] + 0.3, t: 'Put'},
+  {s: offs[offs.length - 1] + 0.04, e: offs[offs.length - 1] + 0.45, t: 'Comment'},
 ];
 export const WORDS: W[] = [...raw.map(([s, e, t]) => ({s, e, t})), ...extra].sort((x, y) => x.s - y.s);
 export const DUR = (data as any).dur as number;
